@@ -17,13 +17,19 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       <button id="counter" type="button"></button>
     </div>
     <div class="card">
+      <input id="nameInput" type="text" placeholder="Enter your name" maxlength="50" />
       <button id="name" type="button"></button>
     </div>
     <p class="read-the-docs">
       Click on the Vite and TypeScript logos to learn more
     </p>
+    
   </div>
 `
 
-setupCounter(document.querySelector<HTMLButtonElement>('#counter')!)
-setupName(document.querySelector<HTMLButtonElement>('#name')!)
+const nameInput = document.querySelector<HTMLInputElement>('#nameInput')!;
+const nameButton = document.querySelector<HTMLButtonElement>('#name')!;
+
+// Calling the functions from the ts files
+setupCounter(document.querySelector<HTMLButtonElement>('#counter')!) //increment the counter
+setupName(nameButton,nameInput); // set the name based on the text input

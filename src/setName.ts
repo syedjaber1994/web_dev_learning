@@ -1,9 +1,10 @@
-export function setupName(element: HTMLButtonElement) {
-  let name = "name"
+export function setupName(element: HTMLButtonElement, nameInput:HTMLInputElement) {
+
   const setName = (givenName: string) => {
-    name = givenName;
-    element.innerHTML = `Name given is ${name}`;
+    element.innerHTML = `Name given is ${givenName}`;
   }
-  element.addEventListener('click', () => setName(name));
-  setName("name")
+  element.addEventListener('click', () => {
+    setName(nameInput.value);
+  });
+  setName(nameInput.value)
 }
